@@ -41,8 +41,11 @@ function App() {
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
-                  <span className="text-slate-600 font-medium">
-                    {user.role === 'admin' ? 'Administrator' : `Room ${user.room_number}`}
+                  <span className="text-slate-600 font-medium hidden sm:inline-block">
+                    {user.role === 'admin' ? 'Administrator' : `${user.name} • ${user.registration_number} • Room ${user.room_number}`}
+                  </span>
+                  <span className="text-slate-600 font-medium sm:hidden">
+                    {user.role === 'admin' ? 'Admin' : `Room ${user.room_number}`}
                   </span>
                   <button 
                     onClick={handleLogout}
@@ -85,5 +88,4 @@ function App() {
     </Router>
   );
 }
-
 export default App;

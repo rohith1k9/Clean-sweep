@@ -96,7 +96,6 @@ export default function StudentDashboard({ user }) {
 
   return (
     <div className="space-y-6">
-      {/* Header Status Widget */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="flex items-center gap-4">
           <div className={`w-14 h-14 rounded-full flex items-center justify-center ${activeBooking ? 'bg-sky-100' : 'bg-slate-100'}`}>
@@ -124,8 +123,6 @@ export default function StudentDashboard({ user }) {
           </button>
         )}
       </div>
-
-      {/* Ratings Prompt */}
       {unratedBooking && (
         <div className="bg-mint-50 border border-mint-200 rounded-2xl p-6 shadow-sm">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -150,7 +147,7 @@ export default function StudentDashboard({ user }) {
         </div>
       )}
 
-      {/* Main Content: Booking Grid */}
+
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
         <div className="p-6 border-b border-slate-100 bg-slate-50/50 flex flex-col sm:flex-row justify-between items-center gap-4">
           <h3 className="text-lg font-bold text-slate-800 flex items-center gap-2">
@@ -201,7 +198,7 @@ export default function StudentDashboard({ user }) {
                 btnText = "Full";
                 isDisabled = true;
               } else if (activeBooking) {
-                 isDisabled = true; // Can only book one at a time
+                 isDisabled = true;
                  stateClass = "bg-slate-50 border-slate-200 opacity-60";
                  btnText = "Available";
               }

@@ -16,7 +16,7 @@ export default function QrScanner({ onScanSuccess, onClose, onBypass }) {
       }
       onScanSuccess(decodedText);
     }, () => {
-      // ignore empty frames
+
     });
 
     return () => {
