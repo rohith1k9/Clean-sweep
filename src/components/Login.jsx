@@ -9,7 +9,7 @@ export default function Login({ onLogin }) {
   const [registrationNumber, setRegistrationNumber] = useState('');
   const [roomNumber, setRoomNumber] = useState('');
   const [hostelType, setHostelType] = useState('Mens');
-  const [blockName, setBlockName] = useState('A');
+  const [blockName, setBlockName] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -55,7 +55,7 @@ export default function Login({ onLogin }) {
           <div className="w-24 h-24 mx-auto mb-4">
             <img src="/logo.png" alt="Logo" className="w-full h-full object-contain" />
           </div>
-          <h2 className="text-3xl font-bold text-slate-800 tracking-tight">Hostel Management System</h2>
+          <h2 className="text-3xl font-bold text-slate-800 tracking-tight">Hostel Clean Sweep</h2>
           <p className="text-slate-500 mt-2">Login to clean your room</p>
         </div>
 
@@ -106,8 +106,10 @@ export default function Login({ onLogin }) {
                   <select 
                     value={blockName} 
                     onChange={e => setBlockName(e.target.value)}
+                    required
                     className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-mint-500 bg-slate-50/50 font-medium"
                   >
+                    <option value="" disabled>Block</option>
                     {BLOCKS.map(b => (
                       <option key={b} value={b}>Block {b}</option>
                     ))}
